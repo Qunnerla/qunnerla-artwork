@@ -88,7 +88,7 @@ const groups=[
 /* ใส่ URL ที่ deploy/upload-to-supabase.mjs พิมพ์ออกมาหลังอัปเสร็จ เช่น
    'https://xxxxxxxx.supabase.co/storage/v1/object/public/portfolio/'
    ปล่อยว่างไว้ = อ่านจาก media/ กับ thumbs/ ข้าง ๆ index.html (ใช้ตอนเทสต์บนเครื่อง) */
-const CDN='';
+const CDN='https://urgthedoxcapxnjnhtsj.supabase.co/storage/v1/object/public/portfolio/';
 const SMALL=matchMedia('(max-width:800px)').matches,V=SMALL?'480':'720';
 const stem=f=>f.replace(/\.mp4$/,'');
 const media=(f,tier)=>CDN+'media/'+encodeURIComponent(stem(f)+'-'+tier+'.mp4');
