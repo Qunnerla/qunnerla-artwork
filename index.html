@@ -44,7 +44,7 @@
     .profile-zone{position:relative;z-index:2;margin-top:0;padding:0 18px 52px;text-align:center;background:var(--bg)}
     .avatar{width:108px;height:108px;margin:0 auto -41px;display:grid;place-items:center;overflow:hidden;border:5px solid var(--bg);border-radius:50%;background:#fff;box-shadow:0 12px 38px rgba(0,0,0,.4);transform:translateY(-58px)}
     .avatar img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.08)}
-    .profile-zone h1{min-height:30px;margin:0;font-family:"Cinzel",Georgia,serif;font-size:28px;line-height:1;font-weight:700;letter-spacing:.18em;text-shadow:0 1px 0 rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}.typed-name{min-width:9.5ch;text-align:left}.name-caret{width:1px;height:.9em;margin-left:4px;background:currentColor;animation:caret-blink .8s steps(1,end) infinite}@keyframes caret-blink{50%{opacity:0}}
+    .profile-zone h1{min-height:30px;margin:0;font-family:"Cinzel",Georgia,serif;font-size:28px;line-height:1;font-weight:700;letter-spacing:.18em;text-shadow:0 1px 0 rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}.name-stage{width:9.8ch;display:flex;align-items:center;text-align:left}.typed-name{display:inline}.name-caret{flex:0 0 1px;width:1px;height:.9em;margin-left:4px;background:currentColor;animation:caret-blink .8s steps(1,end) infinite}@keyframes caret-blink{50%{opacity:0}}
     .role{margin:10px 0 0;color:var(--muted);font-size:13px}.location{margin:7px 0 0;color:var(--muted2);font-size:12px}
 
     .details-area{width:min(100%,560px);margin:29px auto 0;text-align:left}
@@ -108,12 +108,12 @@
 
   <main>
     <section class="cover" aria-label="Cover artwork">
-      <video id="cover-video" loop muted playsinline preload="metadata" poster="https://urgthedoxcapxnjnhtsj.supabase.co/storage/v1/object/public/portfolio/thumbs/Hayate%20Dimension%20Breaker%20Camera.jpg" aria-hidden="true"></video>
+      <video id="cover-video" autoplay loop muted playsinline preload="metadata" poster="https://urgthedoxcapxnjnhtsj.supabase.co/storage/v1/object/public/portfolio/thumbs/Hayate%20Dimension%20Breaker%20Camera.jpg" aria-hidden="true"></video>
     </section>
 
     <section class="profile-zone" aria-labelledby="profile-name">
-      <div class="avatar"><img src="assets/qunnerla-logo.png" alt="Qunnerla logo" width="1024" height="1024"></div>
-      <h1 id="profile-name"><span class="sr-only">QUNNERLA</span><span class="typed-name" id="typed-name" aria-hidden="true"></span><span class="name-caret" aria-hidden="true"></span></h1>
+      <div class="avatar"><img src="https://urgthedoxcapxnjnhtsj.supabase.co/storage/v1/object/public/portfolio/thumbs/qunnerla-logo.jpg" alt="Qunnerla logo" width="1024" height="1024" decoding="async" fetchpriority="high"></div>
+      <h1 id="profile-name"><span class="sr-only">QUNNERLA</span><span class="name-stage" aria-hidden="true"><span class="typed-name" id="typed-name"></span><span class="name-caret"></span></span></h1>
       <p class="role">2D Animator · Creative Technologist</p>
       <p class="location">Loei, Thailand</p>
 
@@ -221,32 +221,59 @@
     const coverTier=matchMedia('(max-width:720px)').matches?'720':'1080';
     const cover=document.getElementById('cover-video');
     cover.src=CDN+'media/'+encodeURIComponent('Hayate Dimension Breaker Camera-'+coverTier+'.mp4');
-    cover.play().catch(()=>{});
 
     const stream=document.getElementById('project-stream');
-    stream.innerHTML=works.map(work=>`<article class="project${work.portrait?' portrait':''}" data-game="${work.game}"><div class="media"><img class="poster" src="${posterFor(work.file)}" alt="" loading="lazy" decoding="async" width="1280" height="${work.portrait?1707:720}"><video loop muted playsinline preload="none" data-file="${work.file.replace(/"/g,'&quot;')}" aria-label="${work.title} ${work.skin}" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"></video></div><div class="project-meta"><div><h3>${work.title}</h3><p>${work.skin}</p></div><span class="game">${work.game}</span></div></article>`).join('');
+    stream.innerHTML=works.map(work=>`<article class="project${work.portrait?' portrait':''}" data-game="${work.game}"><div class="media"><img class="poster" src="${posterFor(work.file)}" alt="" loading="lazy" decoding="async" width="1280" height="${work.portrait?1707:720}"><video autoplay loop muted playsinline preload="none" data-file="${work.file.replace(/"/g,'&quot;')}" aria-label="${work.title} ${work.skin}" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"></video></div><div class="project-meta"><div><h3>${work.title}</h3><p>${work.skin}</p></div><span class="game">${work.game}</span></div></article>`).join('');
 
     const visible=new Map();
     const maxPlaying=matchMedia('(max-width:720px)').matches?1:2;
+    const playStates=new WeakMap();
+    const stopVideo=video=>{
+      const state=playStates.get(video);if(state?.timer)clearTimeout(state.timer);
+      if(state){state.timer=0;state.count=0}
+      video.pause();video.closest('.media')?.classList.remove('is-playing');
+    };
+    const wantsPlayback=video=>video===cover||visible.has(video);
+    const attemptPlay=(video,markPlaying=false)=>{
+      if(document.hidden||!wantsPlayback(video))return;
+      const state=playStates.get(video)||{count:0,timer:0};
+      if(state.timer)clearTimeout(state.timer);
+      state.timer=0;video.muted=true;video.defaultMuted=true;video.playsInline=true;
+      const result=video.play();
+      if(!result?.then)return;
+      result.then(()=>{state.count=0;if(markPlaying)video.closest('.media')?.classList.add('is-playing')}).catch(()=>{
+        state.count+=1;
+        if(state.count<=6)state.timer=setTimeout(()=>attemptPlay(video,markPlaying),Math.min(1500,250*state.count));
+      });
+      playStates.set(video,state);
+    };
     const reconcile=()=>{
       if(document.getElementById('portfolio').hidden)return;
       const chosen=[...visible].sort((a,b)=>b[1]-a[1]).slice(0,maxPlaying).map(entry=>entry[0]);
       const keep=new Set(chosen);
-      visible.forEach((_,video)=>{if(!keep.has(video)){video.pause();video.closest('.media').classList.remove('is-playing')}});
-      chosen.forEach(video=>{if(!video.src)video.src=mediaFor(video.dataset.file);video.play().then(()=>video.closest('.media').classList.add('is-playing')).catch(()=>{})});
+      visible.forEach((_,video)=>{if(!keep.has(video))stopVideo(video)});
+      chosen.forEach(video=>{if(!video.hasAttribute('src')){video.preload='auto';video.src=mediaFor(video.dataset.file);video.load()}attemptPlay(video,true)});
     };
-    const playerObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting)visible.set(video,entry.intersectionRatio);else{visible.delete(video);video.pause();video.closest('.media').classList.remove('is-playing')}});reconcile()},{threshold:[0,.25,.55,.85],rootMargin:'10% 0px'});
-    const purgeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target;if(!entry.isIntersecting&&video.src){video.pause();video.removeAttribute('src');video.load();video.closest('.media').classList.remove('is-playing')}}),{rootMargin:'160% 0px'});
-    document.querySelectorAll('.project video').forEach(video=>{playerObserver.observe(video);purgeObserver.observe(video)});
-    document.addEventListener('visibilitychange',()=>document.hidden?document.querySelectorAll('video').forEach(video=>video.pause()):(cover.play().catch(()=>{}),reconcile()));
+    const syncVisible=()=>{
+      visible.clear();const viewportHeight=innerHeight;
+      document.querySelectorAll('.project:not([hidden]) video').forEach(video=>{const rect=video.getBoundingClientRect();const overlap=Math.max(0,Math.min(rect.bottom,viewportHeight)-Math.max(rect.top,0));if(overlap>0)visible.set(video,overlap/Math.max(1,Math.min(rect.height,viewportHeight)))});
+      reconcile();
+    };
+    const playerObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting)visible.set(video,entry.intersectionRatio);else{visible.delete(video);stopVideo(video)}});reconcile()},{threshold:[0,.25,.55,.85],rootMargin:'10% 0px'});
+    const purgeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target;if(!entry.isIntersecting&&video.hasAttribute('src')){stopVideo(video);video.removeAttribute('src');video.load()}}),{rootMargin:'160% 0px'});
+    document.querySelectorAll('.project video').forEach(video=>{video.addEventListener('canplay',()=>{if(visible.has(video))attemptPlay(video,true)});video.addEventListener('playing',()=>video.closest('.media')?.classList.add('is-playing'));video.addEventListener('stalled',()=>{if(visible.has(video))attemptPlay(video,true)});playerObserver.observe(video);purgeObserver.observe(video)});
+    cover.addEventListener('canplay',()=>attemptPlay(cover));cover.addEventListener('stalled',()=>attemptPlay(cover));attemptPlay(cover);
+    const resumePlayback=()=>{if(!document.hidden){attemptPlay(cover);syncVisible()}};
+    document.addEventListener('visibilitychange',()=>document.hidden?document.querySelectorAll('video').forEach(video=>video.pause()):resumePlayback());
+    addEventListener('pageshow',resumePlayback);addEventListener('focus',resumePlayback);addEventListener('online',resumePlayback);addEventListener('load',syncVisible,{once:true});document.addEventListener('pointerdown',resumePlayback,{passive:true,once:true});
 
     document.querySelector('.filters').addEventListener('click',event=>{
       const button=event.target.closest('.filter');if(!button)return;
       document.querySelectorAll('.filter').forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active))});
       const value=button.dataset.filter;
       document.querySelectorAll('.project').forEach(project=>{project.hidden=value!=='all'&&project.dataset.game!==value});
-      visible.clear();document.querySelectorAll('.project video').forEach(video=>{video.pause();video.closest('.media').classList.remove('is-playing')});
-      requestAnimationFrame(reconcile);
+      visible.clear();document.querySelectorAll('.project video').forEach(stopVideo);
+      requestAnimationFrame(syncVisible);
     });
 
     document.querySelectorAll('.details-toggle').forEach(toggle=>{
