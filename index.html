@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Orbitron:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="https://urgthedoxcapxnjnhtsj.supabase.co/storage/v1/object/public/portfolio/thumbs/Hayate%20Dimension%20Breaker%20Camera.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="https://urgthedoxcapxnjnhtsj.supabase.co/storage/v1/object/public/portfolio/thumbs/Billow-Okarun.jpg" fetchpriority="high">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('qn-theme-v1')||'light'}catch(_){document.documentElement.dataset.theme='light'}</script>
   <style>
     :root{--bg:#080a0d;--bg2:#0e1115;--panel:#1d2025;--panel2:#282c32;--text:#f7f8fa;--muted:#a1a8b1;--muted2:#7e8791;--blue:#31a9f5;--line:rgba(215,230,245,.14);--chip:#2c2f35;--glass:rgba(22,25,31,.54);--glass-strong:rgba(29,32,39,.78);--glass-border:rgba(255,255,255,.24);--glass-highlight:rgba(255,255,255,.5);--glass-ink:#fff;--glass-shadow:0 16px 46px rgba(0,0,0,.38);--top-fade:linear-gradient(180deg,rgba(5,7,10,.84),rgba(5,7,10,.25) 72%,transparent);--max:1180px}
@@ -140,7 +140,7 @@
 
   <main>
     <section class="cover" aria-label="Cover artwork">
-      <video id="cover-video" autoplay loop muted playsinline preload="metadata" poster="https://urgthedoxcapxnjnhtsj.supabase.co/storage/v1/object/public/portfolio/thumbs/Hayate%20Dimension%20Breaker%20Camera.jpg" aria-hidden="true"></video>
+      <video id="cover-video" autoplay loop muted playsinline preload="metadata" poster="https://urgthedoxcapxnjnhtsj.supabase.co/storage/v1/object/public/portfolio/thumbs/Billow-Okarun.jpg" aria-hidden="true"></video>
     </section>
 
     <section class="profile-zone" aria-labelledby="profile-name">
@@ -155,7 +155,7 @@
           <div class="details-reveal" id="details-panel" aria-hidden="true" inert><div class="details-clip"><div class="details-card">
             <div class="detail-row"><i aria-hidden="true">●</i><span>Loei, Thailand</span></div>
             <div class="detail-row"><i aria-hidden="true">◎</i><a href="https://www.tiktok.com/@qunnerla" target="_blank" rel="noreferrer">tiktok.com/@qunnerla</a></div>
-            <div class="detail-row"><i aria-hidden="true">▦</i><span>36 Projects</span></div>
+            <div class="detail-row"><i aria-hidden="true">▦</i><span>38 Projects</span></div>
             <div class="detail-row"><i aria-hidden="true">↗</i><a href="https://www.facebook.com/share/1DMZ56BFQy/?mibextid=wwXIfr" target="_blank" rel="noreferrer">Facebook</a></div>
           </div></div></div>
         </div>
@@ -240,6 +240,8 @@
     const introTimer=setTimeout(finishIntro,2350);
     intro.addEventListener('pointerdown',()=>{clearTimeout(introTimer);finishIntro()},{once:true,passive:true});
     const works=[
+      {id:38,title:'Billow',skin:'Okarun',file:'Billow Okarun Grading.mp4',game:'RoV'},
+      {id:39,title:'Lauriel',skin:'Dimension Breaker',file:'Lauriel Dimension Breaker WLG.mp4',game:'RoV'},
       {id:9,title:'Hayate',skin:'Dimension Breaker',file:'Hayate Dimension Breaker.mp4',game:'RoV'},
       {id:12,title:'Natalya',skin:'Thorns in Moonlight',file:'Natalya Thorns in Moonlight.mp4',game:'RoV'},
       {id:11,title:'Laville',skin:'#11 Star Striker',file:'Laville-11-Star-Striker.mp4',game:'RoV'},
@@ -283,7 +285,7 @@
     const mediaFor=file=>CDN+'media/'+encodeURIComponent(stem(file)+'-'+tier+'.mp4');
     const coverTier=matchMedia('(max-width:720px)').matches?'720':'1080';
     const cover=document.getElementById('cover-video');
-    cover.src=CDN+'media/'+encodeURIComponent('Hayate Dimension Breaker Camera-'+coverTier+'.mp4');
+    cover.src=CDN+'media/'+encodeURIComponent('Billow-Okarun-'+coverTier+'.mp4');
 
     const stream=document.getElementById('project-stream');
     stream.innerHTML=works.map(work=>`<article class="project${work.portrait?' portrait':''}" data-game="${work.game}"><div class="media"><img class="poster" src="${posterFor(work.file)}" alt="" loading="lazy" decoding="async" width="1280" height="${work.portrait?1707:720}"><video autoplay loop muted playsinline preload="none" data-file="${work.file.replace(/"/g,'&quot;')}" aria-label="${work.title} ${work.skin}" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"></video></div><div class="project-meta"><div><h3>${work.title}</h3><p>${work.skin}</p></div><span class="game">${work.game}</span></div></article>`).join('');
