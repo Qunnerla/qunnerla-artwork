@@ -108,6 +108,9 @@
     .film-play{position:absolute;inset:0;z-index:3;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}.film-play span{width:66px;height:66px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(0,0,0,.5);color:#fff;transition:opacity .2s;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.film-play svg{width:24px;height:24px;margin-left:3px;display:block}.film-play:focus-visible span{outline:2px solid var(--blue);outline-offset:3px}.media.is-started:not(.is-paused) .film-play span{opacity:0}
     .film-time{position:absolute;right:10px;bottom:10px;z-index:4;padding:3px 7px;border-radius:5px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;pointer-events:none}.media.is-started .film-time{display:none}
     .film-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;height:16px;display:none;align-items:flex-end;cursor:pointer}.film-bar:before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.22)}.film-bar i{position:relative;display:block;height:3px;width:0;background:var(--blue)}.media.is-started .film-bar{display:flex}
+    .film-award{position:absolute;left:12px;top:12px;z-index:4;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border:1px solid rgba(240,200,110,.6);border-radius:10px;background:linear-gradient(135deg,rgba(20,14,4,.78),rgba(60,42,10,.62));color:#f3cf7a;pointer-events:none;transition:opacity .25s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,230,160,.25)}.film-award svg{width:30px;height:30px;flex:none}.film-award b{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe2a0}.film-award small{display:block;margin-top:1px;font-size:9.5px;letter-spacing:.06em;color:rgba(255,226,160,.78)}.media.is-started:not(.is-paused) .film-award{opacity:0}
+    .project.film .media .poster,.project.film .media video{transform:translate3d(0,var(--py,0px),0) scale(1.14);will-change:transform}
+    @media (max-width:720px){.film-award{left:8px;top:8px;padding:5px 9px 5px 6px}.film-award svg{width:24px;height:24px}.film-award b{font-size:9.5px}.film-award small{font-size:8.5px}}
     .film-sub{margin:4px 0 0;color:var(--text);font-size:12px}.film-desc{margin:8px 0 0;max-width:760px;color:var(--muted);font-size:12px;line-height:1.65}
     .project.film .project-meta>div{flex:1;min-width:0}
     .film-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.film-tags span{padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--chip);color:var(--text);font-size:10.5px}.film-tags .lead{border-color:rgba(49,169,245,.45);color:var(--blue)}
@@ -202,9 +205,7 @@
       </section>
 
       <section class="view" id="ai-films" aria-labelledby="ai-films-title" hidden>
-        <div class="portfolio-head">
-          <h2 id="ai-films-title">AI Film &amp; Ads</h2>
-        </div>
+        <h2 class="sr-only" id="ai-films-title">AI Film &amp; Ads</h2>
         <div class="stream" id="film-stream"></div>
       </section>
 
@@ -369,11 +370,11 @@
 
     const films=[
       {
-        title:'DINA: BEYOND THE TIMELINE',
-        sub:'Fuzion Heroes Among Us 2026 · รางวัลชมเชย',
-        client:'ADENA VERSE · AI Short Film · 2026',
-        tags:['Direction','Previs','Seedance 2.5 Flash','MAGI-2','FuzionAI'],
-        file:'DINA-Beyond-the-Timeline',duration:'4:00',tiers:{desktop:'720',mobile:'480'}
+        title:'PARODY: ฉันเอง คิมสุวรรณ',
+        sub:'โฆษณาโรงแรมแมวในแบบล้อเลียน',
+        client:'LOEI CAT HOTEL · Kodang Loei Smart Petshop · Parody Ad · 2026',
+        tags:['Direction','Seedance 2.6','Seed Audio 1.5','Fuzion Music V6.1','FuzionAI'],
+        file:'Parody',duration:'0:44'
       },
       {
         title:'ANACHRONISM: MODERN AYUTTHAYA',
@@ -393,18 +394,19 @@
         file:'Modern-Ayutthaya',duration:'0:50'
       },
       {
-        title:'PARODY: ฉันเอง คิมสุวรรณ',
-        sub:'โฆษณาโรงแรมแมวในแบบล้อเลียน',
-        client:'LOEI CAT HOTEL · Kodang Loei Smart Petshop · Parody Ad · 2026',
-        tags:['Direction','FuzionAI'],
-        file:'Parody',duration:'0:44'
+        title:'DINA: BEYOND THE TIMELINE',
+        sub:'Fuzion Heroes Among Us 2026 · รางวัลชมเชย',
+        client:'ADENA VERSE · AI Short Film · 2026',
+        tags:['Direction','Previs','Seedance 2.5 Flash','MAGI-2','FuzionAI'],
+        file:'DINA-Beyond-the-Timeline',duration:'4:00',tiers:{desktop:'720',mobile:'480'},
+        award:['Honorable Mention','Fuzion Heroes Among Us 2026']
       }
     ];
     const esc=text=>String(text).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
     const filmMobile=matchMedia('(max-width:720px)').matches;
     const filmTier=film=>filmMobile?(film.tiers?.mobile||'720'):(film.tiers?.desktop||'1080');
     const filmStream=document.getElementById('film-stream');
-    filmStream.innerHTML=films.map(film=>`<article class="project film"><div class="media"><img class="poster" src="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" alt="" loading="lazy" decoding="async" width="1280" height="720"><video playsinline preload="none" poster="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" data-file="${esc(film.file)}" data-tier="${esc(filmTier(film))}" aria-label="${esc(film.title)}" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"></video><button class="film-play" type="button" aria-label="Play ${esc(film.title)} with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button><span class="film-time">${esc(film.duration)} · Sound</span><div class="film-bar" aria-hidden="true"><i></i></div></div><div class="project-meta"><div><h3>${esc(film.title)}</h3><p class="film-sub">${esc(film.sub)}</p><p>${esc(film.client)}</p><div class="film-tags">${film.tags.map((tag,i)=>`<span${i===0?' class="lead"':''}>${esc(tag)}</span>`).join('')}</div></div></div></article>`).join('');
+    filmStream.innerHTML=films.map(film=>`<article class="project film"><div class="media"><img class="poster" src="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" alt="" loading="lazy" decoding="async" width="1280" height="720"><video playsinline preload="none" poster="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" data-file="${esc(film.file)}" data-tier="${esc(filmTier(film))}" aria-label="${esc(film.title)}" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"></video>${film.award?`<div class="film-award"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="5.7" cy="13.2" rx="1.6" ry="3.4" transform="rotate(290 5.7 13.2)"/><ellipse cx="5.0" cy="17.4" rx="1.6" ry="3.4" transform="rotate(268 5.0 17.4)"/><ellipse cx="6.0" cy="21.5" rx="1.6" ry="3.4" transform="rotate(246 6.0 21.5)"/><ellipse cx="8.4" cy="24.9" rx="1.6" ry="3.4" transform="rotate(224 8.4 24.9)"/><ellipse cx="11.9" cy="27.2" rx="1.6" ry="3.4" transform="rotate(202 11.9 27.2)"/><ellipse cx="16.0" cy="28.0" rx="1.6" ry="3.4" transform="rotate(180 16.0 28.0)"/><ellipse cx="26.3" cy="13.2" rx="1.6" ry="3.4" transform="rotate(70 26.3 13.2)"/><ellipse cx="27.0" cy="17.4" rx="1.6" ry="3.4" transform="rotate(92 27.0 17.4)"/><ellipse cx="26.0" cy="21.5" rx="1.6" ry="3.4" transform="rotate(114 26.0 21.5)"/><ellipse cx="23.6" cy="24.9" rx="1.6" ry="3.4" transform="rotate(136 23.6 24.9)"/><ellipse cx="20.1" cy="27.2" rx="1.6" ry="3.4" transform="rotate(158 20.1 27.2)"/><ellipse cx="16.0" cy="28.0" rx="1.6" ry="3.4" transform="rotate(180 16.0 28.0)"/><path d="M16 7.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></g></svg><span><b>${esc(film.award[0])}</b><small>${esc(film.award[1])}</small></span></div>`:''}<button class="film-play" type="button" aria-label="Play ${esc(film.title)} with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button><span class="film-time">${esc(film.duration)} · Sound</span><div class="film-bar" aria-hidden="true"><i></i></div></div><div class="project-meta"><div><h3>${esc(film.title)}</h3><p class="film-sub">${esc(film.sub)}</p><p>${esc(film.client)}</p><div class="film-tags">${film.tags.map((tag,i)=>`<span${i===0?' class="lead"':''}>${esc(tag)}</span>`).join('')}</div></div></div></article>`).join('');
     const filmVideos=[...filmStream.querySelectorAll('video')];
     const pauseFilms=except=>filmVideos.forEach(video=>{if(video!==except)video.pause()});
     const filmSrc=video=>{if(!video.hasAttribute('src')){video.src=CDN+'media/'+encodeURIComponent(video.dataset.file+'-'+video.dataset.tier+'.mp4')}};
@@ -423,6 +425,16 @@
     });
     const filmObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)entry.target.pause()}));
     filmVideos.forEach(video=>filmObserver.observe(video));
+
+    const filmMedias=[...filmStream.querySelectorAll('.media')];
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const inView=new Set();let ticking=false;
+      const paint=()=>{ticking=false;const vh=innerHeight;inView.forEach(media=>{const r=media.getBoundingClientRect();const progress=(r.top+r.height/2-vh/2)/vh;media.style.setProperty('--py',(Math.max(-1,Math.min(1,progress))*-r.height*.06).toFixed(1)+'px')})};
+      const request=()=>{if(!ticking&&inView.size){ticking=true;requestAnimationFrame(paint)}};
+      const parallaxObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>entry.isIntersecting?inView.add(entry.target):inView.delete(entry.target));request()});
+      filmMedias.forEach(media=>parallaxObserver.observe(media));
+      addEventListener('scroll',request,{passive:true});addEventListener('resize',request);
+    }
 
     const views={portfolio:document.getElementById('portfolio'),'ai-films':document.getElementById('ai-films')};
     document.querySelectorAll('.mode').forEach(button=>button.addEventListener('click',()=>{
