@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="Qunnerla — 2D Animator in Loei, Thailand.">
+  <meta name="description" content="Qunnerla — 2D Animator and AI Filmmaker in Loei, Thailand.">
   <meta name="theme-color" content="#f5f7fa">
   <title>QUNNERLA — Portfolio</title>
   <link rel="preconnect" href="https://urgthedoxcapxnjnhtsj.supabase.co" crossorigin>
@@ -104,9 +104,12 @@
     footer{padding:30px 0 60px;text-align:center;color:var(--muted2);font-size:10px;letter-spacing:.1em}
     .mode-switch{display:flex;gap:4px;width:min(100%,360px);margin:0 auto 26px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--glass)}
     .mode{flex:1;border:0;border-radius:8px;padding:10px 12px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.mode:hover{color:var(--text)}.mode.is-active{background:linear-gradient(120deg,rgba(49,169,245,.16),var(--glass-strong),rgba(255,116,190,.11));color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}.mode:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-    .project.film .media video{pointer-events:auto;background:#000}.project.film .media video:not([data-started]){opacity:0}
-    .film-play{position:absolute;inset:0;z-index:3;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer}.film-play span{width:66px;height:66px;display:grid;place-items:center;border:1px solid var(--glass-border);border-radius:50%;background:var(--glass-strong);color:var(--glass-ink);font-size:22px;padding-left:4px;box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.film-play:focus-visible span{outline:2px solid var(--blue);outline-offset:3px}.film-time{position:absolute;right:10px;bottom:9px;z-index:3;padding:3px 7px;border-radius:5px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;pointer-events:none}.media.is-started .film-play,.media.is-started .film-time{display:none}
+    .project.film .media video{background:#000}
+    .film-play{position:absolute;inset:0;z-index:3;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}.film-play span{width:66px;height:66px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(0,0,0,.5);color:#fff;transition:opacity .2s;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.film-play svg{width:24px;height:24px;margin-left:3px;display:block}.film-play:focus-visible span{outline:2px solid var(--blue);outline-offset:3px}.media.is-started:not(.is-paused) .film-play span{opacity:0}
+    .film-time{position:absolute;right:10px;bottom:10px;z-index:4;padding:3px 7px;border-radius:5px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;pointer-events:none}.media.is-started .film-time{display:none}
+    .film-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;height:16px;display:none;align-items:flex-end;cursor:pointer}.film-bar:before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.22)}.film-bar i{position:relative;display:block;height:3px;width:0;background:var(--blue)}.media.is-started .film-bar{display:flex}
     .film-sub{margin:4px 0 0;color:var(--text);font-size:12px}.film-desc{margin:8px 0 0;max-width:760px;color:var(--muted);font-size:12px;line-height:1.65}
+    .project.film .project-meta>div{flex:1;min-width:0}
     .film-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.film-tags span{padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--chip);color:var(--text);font-size:10.5px}.film-tags .lead{border-color:rgba(49,169,245,.45);color:var(--blue)}
 
     @media(max-width:720px){
@@ -152,7 +155,7 @@
     <section class="profile-zone" aria-labelledby="profile-name">
       <div class="avatar" id="logo-anchor" aria-label="Qunnerla logo"></div>
       <h1 id="profile-name"><span class="sr-only">QUNNERLA</span><span class="name-stage" aria-hidden="true"><span class="brand-name" data-text="QUNNERLA">QUNNERLA</span></span></h1>
-      <p class="role">2D Animator · Creative Technologist</p>
+      <p class="role">2D Animator · AI Filmmaker</p>
       <p class="location">Loei, Thailand</p>
 
       <div class="details-area">
@@ -172,7 +175,7 @@
               <span class="tag">Art Preparation</span><span class="tag">Character Animation</span><span class="tag">Key Art Animation</span><span class="tag">FX &amp; Compositing</span><span class="tag">Loop Animation</span><span class="tag">Visual Effects</span><span class="tag">Final Delivery</span><span class="tag">Creative Coding</span><span class="tag">AI-Assisted Development</span><span class="tag">Product Planning</span>
             </div></section>
             <section class="inline-about-section" aria-labelledby="software-title"><h2 id="software-title">Software</h2><div class="inline-tags">
-              <span class="tag"><img class="software-icon" src="https://main--cc--adobecom.aem.live/cc-shared/assets/img/product-icons/svg/after-effects.svg" alt="" width="40" height="40" loading="lazy" decoding="async">After Effects</span><span class="tag"><img class="software-icon" src="https://main--cc--adobecom.aem.live/cc-shared/assets/img/product-icons/svg/photoshop.svg" alt="" width="40" height="40" loading="lazy" decoding="async">Photoshop</span><span class="tag"><img class="software-icon" src="https://main--cc--adobecom.aem.live/cc-shared/assets/img/product-icons/svg/media-encoder.svg" alt="" width="40" height="40" loading="lazy" decoding="async">Media Encoder</span>
+              <span class="tag"><img class="software-icon" src="https://main--cc--adobecom.aem.live/cc-shared/assets/img/product-icons/svg/after-effects.svg" alt="" width="40" height="40" loading="lazy" decoding="async">After Effects</span><span class="tag"><img class="software-icon" src="https://main--cc--adobecom.aem.live/cc-shared/assets/img/product-icons/svg/photoshop.svg" alt="" width="40" height="40" loading="lazy" decoding="async">Photoshop</span><span class="tag"><img class="software-icon" src="https://main--cc--adobecom.aem.live/cc-shared/assets/img/product-icons/svg/media-encoder.svg" alt="" width="40" height="40" loading="lazy" decoding="async">Media Encoder</span><span class="tag"><svg class="software-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1c0b33"/><rect x=".75" y=".75" width="22.5" height="22.5" rx="4.4" fill="none" stroke="#c79bff" stroke-opacity=".5" stroke-width="1.5"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#c79bff">Fz</text></svg>FuzionAI</span><span class="tag"><svg class="software-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03282b"/><rect x=".75" y=".75" width="22.5" height="22.5" rx="4.4" fill="none" stroke="#5fe0cf" stroke-opacity=".5" stroke-width="1.5"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#5fe0cf">Wn</text></svg>HappyWan</span><span class="tag"><svg class="software-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#071b3d"/><rect x=".75" y=".75" width="22.5" height="22.5" rx="4.4" fill="none" stroke="#73adff" stroke-opacity=".5" stroke-width="1.5"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#73adff">Sd</text></svg>Seedance 2.5 / 2.6</span>
             </div></section>
           </div></div></div>
         </div>
@@ -370,6 +373,15 @@
         sub:'อยุธยาร่วมสมัย — เมื่อสองยุคมาบรรจบกัน',
         client:'Kodang Loei Smart Petshop · Cinematic Branded Content · 2026',
         desc:'ภาพยนตร์โฆษณาประชาสัมพันธ์ โกดังเลยสมาร์ทเพ็ทช็อป ในรูปแบบ Cinematic Branded Content พร้อมร่วมเฉลิมฉลองและสืบสานวัฒนธรรมการแต่งกายชุดไทย เนื่องในโอกาสได้รับการขึ้นทะเบียนเป็นมรดกวัฒนธรรมที่จับต้องไม่ได้ของมนุษยชาติจาก UNESCO',
+        concepts:[
+          ['Anachronism','การจงใจผสมผสานองค์ประกอบต่างยุคสมัย โดยจินตนาการถึงกรุงศรีอยุธยาที่มีรถยนต์ เจ็ตสกี สมาร์ตโฟน และเทคโนโลยีสมัยใหม่ดำรงอยู่ร่วมกับวัฒนธรรมไทยดั้งเดิม'],
+          ['Cultural Celebration','ร่วมเฉลิมฉลองการขึ้นทะเบียนชุดไทยจาก UNESCO และนำมรดกทางวัฒนธรรมมาตีความใหม่ผ่านสื่อร่วมสมัย'],
+          ['Chic, Cool & Comedy','นำเสนอความเป็นไทยผ่านความชิค ความคูล แฟชั่น และอารมณ์ขัน โดยไม่ยึดติดกับการจำลองประวัติศาสตร์อย่างเคร่งครัด'],
+          ['Brand Entertainment','ประชาสัมพันธ์ร้านผ่านความบันเทิง ความคิดสร้างสรรค์ และการสร้างภาพจำ มากกว่าการมุ่งขายผลิตภัณฑ์โดยตรง'],
+          ['Marketing Narrative','สอดแทรกกิจกรรมซื้อครบ 200 บาท หมุนวงล้อรับรางวัล ผ่านภาพ การกระทำ และบทสนทนาภายในเรื่อง โดยไม่ขัดจังหวะประสบการณ์การรับชม']
+        ],
+        steps:[['Idea','Creative Concept'],['Direction','Shot by shot'],['Video','HappyWan Prime'],['Audio','Seed Audio 1.5'],['Final','Edit & Delivery']],
+        core:'แก่นสำคัญของผลงาน คือการนำมรดกทางวัฒนธรรมไทยมาตีความใหม่ผ่านภาษาภาพยนตร์ ให้สามารถอยู่ร่วมกับความทันสมัยได้โดยไม่สูญเสียอัตลักษณ์ พร้อมผสานการสื่อสารทางการตลาดเข้าเป็นส่วนหนึ่งของเรื่องราวอย่างเป็นธรรมชาติ',
         tags:['Direction','HappyWan Prime','Seed Audio 1.5','FuzionAI'],
         file:'Modern-Ayutthaya',duration:'0:50'
       }
@@ -377,16 +389,23 @@
     const esc=text=>String(text).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
     const filmTier=matchMedia('(max-width:720px)').matches?'720':'1080';
     const filmStream=document.getElementById('film-stream');
-    filmStream.innerHTML=films.map(film=>`<article class="project film"><div class="media"><img class="poster" src="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" alt="" loading="lazy" decoding="async" width="1280" height="720"><video playsinline preload="none" poster="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" data-file="${esc(film.file)}" aria-label="${esc(film.title)}" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"></video><button class="film-play" type="button" aria-label="Play ${esc(film.title)} with sound"><span aria-hidden="true">▶</span></button><span class="film-time">${esc(film.duration)} · Sound</span></div><div class="project-meta"><div><h3>${esc(film.title)}</h3><p class="film-sub">${esc(film.sub)}</p><p>${esc(film.client)}</p><p class="film-desc">${esc(film.desc)}</p><div class="film-tags">${film.tags.map((tag,i)=>`<span${i===0?' class="lead"':''}>${esc(tag)}</span>`).join('')}</div></div></div></article>`).join('');
+    filmStream.innerHTML=films.map(film=>`<article class="project film"><div class="media"><img class="poster" src="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" alt="" loading="lazy" decoding="async" width="1280" height="720"><video playsinline preload="none" poster="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" data-file="${esc(film.file)}" aria-label="${esc(film.title)}" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"></video><button class="film-play" type="button" aria-label="Play ${esc(film.title)} with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button><span class="film-time">${esc(film.duration)} · Sound</span><div class="film-bar" aria-hidden="true"><i></i></div></div><div class="project-meta"><div><h3>${esc(film.title)}</h3><p class="film-sub">${esc(film.sub)}</p><p>${esc(film.client)}</p><div class="film-tags">${film.tags.map((tag,i)=>`<span${i===0?' class="lead"':''}>${esc(tag)}</span>`).join('')}</div></div></div></article>`).join('');
     const filmVideos=[...filmStream.querySelectorAll('video')];
     const pauseFilms=except=>filmVideos.forEach(video=>{if(video!==except)video.pause()});
+    const filmSrc=video=>{if(!video.hasAttribute('src')){video.src=CDN+'media/'+encodeURIComponent(video.dataset.file+'-'+filmTier+'.mp4')}};
     filmStream.querySelectorAll('.film-play').forEach(button=>button.addEventListener('click',()=>{
-      const media=button.closest('.media');const video=media.querySelector('video');
-      if(!video.hasAttribute('src')){video.src=CDN+'media/'+encodeURIComponent(video.dataset.file+'-'+filmTier+'.mp4')}
-      video.controls=true;video.muted=false;video.dataset.started='';media.classList.add('is-started');
-      pauseFilms(video);video.play().catch(()=>{});video.focus({preventScroll:true});
+      const video=button.closest('.media').querySelector('video');
+      filmSrc(video);
+      if(video.paused){video.muted=false;video.play().catch(()=>{})}else video.pause();
     }));
-    filmVideos.forEach(video=>video.addEventListener('play',()=>pauseFilms(video)));
+    filmVideos.forEach(video=>{
+      const media=video.closest('.media');const bar=media.querySelector('.film-bar');const fill=bar.querySelector('i');
+      video.addEventListener('play',()=>{pauseFilms(video);media.classList.add('is-started');media.classList.remove('is-paused')});
+      video.addEventListener('playing',()=>media.classList.add('is-playing'));
+      video.addEventListener('pause',()=>media.classList.add('is-paused'));
+      video.addEventListener('timeupdate',()=>{fill.style.width=(video.duration?video.currentTime/video.duration*100:0)+'%'});
+      bar.addEventListener('click',event=>{event.stopPropagation();if(!video.duration)return;const rect=bar.getBoundingClientRect();video.currentTime=Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width))*video.duration});
+    });
     const filmObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)entry.target.pause()}));
     filmVideos.forEach(video=>filmObserver.observe(video));
 
