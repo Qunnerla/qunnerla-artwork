@@ -102,6 +102,12 @@
     .software-icon{width:23px;height:23px;display:block;border-radius:4px;object-fit:contain}
 
     footer{padding:30px 0 60px;text-align:center;color:var(--muted2);font-size:10px;letter-spacing:.1em}
+    .mode-switch{display:flex;gap:4px;width:min(100%,360px);margin:0 auto 26px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--glass)}
+    .mode{flex:1;border:0;border-radius:8px;padding:10px 12px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.mode:hover{color:var(--text)}.mode.is-active{background:linear-gradient(120deg,rgba(49,169,245,.16),var(--glass-strong),rgba(255,116,190,.11));color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}.mode:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    .project.film .media video{pointer-events:auto;background:#000}.project.film .media video:not([data-started]){opacity:0}
+    .film-play{position:absolute;inset:0;z-index:3;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer}.film-play span{width:66px;height:66px;display:grid;place-items:center;border:1px solid var(--glass-border);border-radius:50%;background:var(--glass-strong);color:var(--glass-ink);font-size:22px;padding-left:4px;box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.film-play:focus-visible span{outline:2px solid var(--blue);outline-offset:3px}.film-time{position:absolute;right:10px;bottom:9px;z-index:3;padding:3px 7px;border-radius:5px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;pointer-events:none}.media.is-started .film-play,.media.is-started .film-time{display:none}
+    .film-sub{margin:4px 0 0;color:var(--text);font-size:12px}.film-desc{margin:8px 0 0;max-width:760px;color:var(--muted);font-size:12px;line-height:1.65}
+    .film-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.film-tags span{padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--chip);color:var(--text);font-size:10.5px}.film-tags .lead{border-color:rgba(49,169,245,.45);color:var(--blue)}
 
     @media(max-width:720px){
       .topbar{height:62px;padding-inline:14px}.theme-toggle,.nav-toggle{width:40px;height:40px;-webkit-backdrop-filter:blur(13px) saturate(1.35);backdrop-filter:blur(13px) saturate(1.35)}
@@ -155,7 +161,7 @@
           <div class="details-reveal" id="details-panel" aria-hidden="true" inert><div class="details-clip"><div class="details-card">
             <div class="detail-row"><i aria-hidden="true">●</i><span>Loei, Thailand</span></div>
             <div class="detail-row"><i aria-hidden="true">◎</i><a href="https://www.tiktok.com/@qunnerla" target="_blank" rel="noreferrer">tiktok.com/@qunnerla</a></div>
-            <div class="detail-row"><i aria-hidden="true">▦</i><span>38 Projects</span></div>
+            <div class="detail-row"><i aria-hidden="true">▦</i><span>39 Projects</span></div>
             <div class="detail-row"><i aria-hidden="true">↗</i><a href="https://www.facebook.com/share/1DMZ56BFQy/?mibextid=wwXIfr" target="_blank" rel="noreferrer">Facebook</a></div>
           </div></div></div>
         </div>
@@ -174,6 +180,10 @@
     </section>
 
     <div class="view-wrap">
+      <div class="mode-switch" role="group" aria-label="Choose work type">
+        <button class="mode is-active" type="button" data-mode="portfolio" aria-pressed="true">2D Animation</button>
+        <button class="mode" type="button" data-mode="ai-films" aria-pressed="false">AI Film &amp; Ads</button>
+      </div>
       <section class="view" id="portfolio" aria-labelledby="portfolio-title">
         <div class="portfolio-head">
           <h2 id="portfolio-title">Portfolio</h2>
@@ -186,6 +196,13 @@
           </div>
         </div>
         <div class="stream" id="project-stream"></div>
+      </section>
+
+      <section class="view" id="ai-films" aria-labelledby="ai-films-title" hidden>
+        <div class="portfolio-head">
+          <h2 id="ai-films-title">AI Film &amp; Ads</h2>
+        </div>
+        <div class="stream" id="film-stream"></div>
       </section>
 
     </div>
@@ -240,6 +257,7 @@
     const introTimer=setTimeout(finishIntro,2350);
     intro.addEventListener('pointerdown',()=>{clearTimeout(introTimer);finishIntro()},{once:true,passive:true});
     const works=[
+      {id:40,title:'Keera',skin:'Neko Spook',file:'Keera Neko Spook Live.mp4',game:'RoV'},
       {id:38,title:'Billow',skin:'Okarun',file:'Billow Okarun Grading.mp4',game:'RoV'},
       {id:39,title:'Lauriel',skin:'Dimension Breaker',file:'Lauriel Dimension Breaker WLG.mp4',game:'RoV'},
       {id:9,title:'Hayate',skin:'Dimension Breaker',file:'Hayate Dimension Breaker.mp4',game:'RoV'},
@@ -321,7 +339,7 @@
     };
     const syncVisible=()=>{
       visible.clear();const viewportHeight=innerHeight;
-      document.querySelectorAll('.project:not([hidden]) video').forEach(video=>{const rect=video.getBoundingClientRect();const overlap=Math.max(0,Math.min(rect.bottom,viewportHeight)-Math.max(rect.top,0));if(overlap>0)visible.set(video,overlap/Math.max(1,Math.min(rect.height,viewportHeight)))});
+      document.querySelectorAll('#portfolio .project:not([hidden]) video').forEach(video=>{const rect=video.getBoundingClientRect();const overlap=Math.max(0,Math.min(rect.bottom,viewportHeight)-Math.max(rect.top,0));if(overlap>0)visible.set(video,overlap/Math.max(1,Math.min(rect.height,viewportHeight)))});
       reconcile();
     };
     const playerObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting)visible.set(video,entry.intersectionRatio);else{visible.delete(video);stopVideo(video)}});reconcile()},{threshold:[0,.25,.55,.85],rootMargin:'10% 0px'});
@@ -336,8 +354,8 @@
       const button=event.target.closest('.filter');if(!button)return;
       document.querySelectorAll('.filter').forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active))});
       const value=button.dataset.filter;
-      document.querySelectorAll('.project').forEach(project=>{project.hidden=value!=='all'&&project.dataset.game!==value});
-      visible.clear();document.querySelectorAll('.project video').forEach(stopVideo);
+      document.querySelectorAll('#portfolio .project').forEach(project=>{project.hidden=value!=='all'&&project.dataset.game!==value});
+      visible.clear();document.querySelectorAll('#portfolio .project video').forEach(stopVideo);
       requestAnimationFrame(syncVisible);
     });
 
@@ -346,7 +364,43 @@
       toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));panel.classList.toggle('is-open',open);panel.setAttribute('aria-hidden',String(!open));panel.toggleAttribute('inert',!open)});
     });
 
+    const films=[
+      {
+        title:'ANACHRONISM: MODERN AYUTTHAYA',
+        sub:'อยุธยาร่วมสมัย — เมื่อสองยุคมาบรรจบกัน',
+        client:'Kodang Loei Smart Petshop · Cinematic Branded Content · 2026',
+        desc:'ภาพยนตร์โฆษณาประชาสัมพันธ์ โกดังเลยสมาร์ทเพ็ทช็อป ในรูปแบบ Cinematic Branded Content พร้อมร่วมเฉลิมฉลองและสืบสานวัฒนธรรมการแต่งกายชุดไทย เนื่องในโอกาสได้รับการขึ้นทะเบียนเป็นมรดกวัฒนธรรมที่จับต้องไม่ได้ของมนุษยชาติจาก UNESCO',
+        tags:['Direction','HappyWan Prime','Seed Audio 1.5','FuzionAI'],
+        file:'Modern-Ayutthaya',duration:'0:50'
+      }
+    ];
+    const esc=text=>String(text).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+    const filmTier=matchMedia('(max-width:720px)').matches?'720':'1080';
+    const filmStream=document.getElementById('film-stream');
+    filmStream.innerHTML=films.map(film=>`<article class="project film"><div class="media"><img class="poster" src="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" alt="" loading="lazy" decoding="async" width="1280" height="720"><video playsinline preload="none" poster="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" data-file="${esc(film.file)}" aria-label="${esc(film.title)}" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"></video><button class="film-play" type="button" aria-label="Play ${esc(film.title)} with sound"><span aria-hidden="true">▶</span></button><span class="film-time">${esc(film.duration)} · Sound</span></div><div class="project-meta"><div><h3>${esc(film.title)}</h3><p class="film-sub">${esc(film.sub)}</p><p>${esc(film.client)}</p><p class="film-desc">${esc(film.desc)}</p><div class="film-tags">${film.tags.map((tag,i)=>`<span${i===0?' class="lead"':''}>${esc(tag)}</span>`).join('')}</div></div></div></article>`).join('');
+    const filmVideos=[...filmStream.querySelectorAll('video')];
+    const pauseFilms=except=>filmVideos.forEach(video=>{if(video!==except)video.pause()});
+    filmStream.querySelectorAll('.film-play').forEach(button=>button.addEventListener('click',()=>{
+      const media=button.closest('.media');const video=media.querySelector('video');
+      if(!video.hasAttribute('src')){video.src=CDN+'media/'+encodeURIComponent(video.dataset.file+'-'+filmTier+'.mp4')}
+      video.controls=true;video.muted=false;video.dataset.started='';media.classList.add('is-started');
+      pauseFilms(video);video.play().catch(()=>{});video.focus({preventScroll:true});
+    }));
+    filmVideos.forEach(video=>video.addEventListener('play',()=>pauseFilms(video)));
+    const filmObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)entry.target.pause()}));
+    filmVideos.forEach(video=>filmObserver.observe(video));
+
+    const views={portfolio:document.getElementById('portfolio'),'ai-films':document.getElementById('ai-films')};
+    document.querySelectorAll('.mode').forEach(button=>button.addEventListener('click',()=>{
+      const mode=button.dataset.mode;
+      document.querySelectorAll('.mode').forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active))});
+      Object.entries(views).forEach(([key,view])=>{view.hidden=key!==mode});
+      if(mode==='portfolio'){pauseFilms();requestAnimationFrame(syncVisible)}
+      else{visible.clear();document.querySelectorAll('#portfolio video').forEach(stopVideo)}
+    }));
+
     const navCluster=document.getElementById('nav-cluster');
+
     const navToggle=document.getElementById('nav-toggle');
     const setNavMenu=open=>{navCluster.classList.toggle('is-open',open);navToggle.setAttribute('aria-expanded',String(open));navToggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')};
     navToggle.addEventListener('click',()=>setNavMenu(!navCluster.classList.contains('is-open')));
