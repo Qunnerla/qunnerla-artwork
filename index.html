@@ -369,6 +369,13 @@
 
     const films=[
       {
+        title:'DINA: BEYOND THE TIMELINE',
+        sub:'Fuzion Heroes Among Us 2026 · รางวัลชมเชย',
+        client:'ADENA VERSE · AI Short Film · 2026',
+        tags:['Direction','Previs','Seedance 2.5 Flash','MAGI-2','FuzionAI'],
+        file:'DINA-Beyond-the-Timeline',duration:'4:00',tiers:{desktop:'720',mobile:'480'}
+      },
+      {
         title:'ANACHRONISM: MODERN AYUTTHAYA',
         sub:'อยุธยาร่วมสมัย — เมื่อสองยุคมาบรรจบกัน',
         client:'Kodang Loei Smart Petshop · Cinematic Branded Content · 2026',
@@ -384,15 +391,23 @@
         core:'แก่นสำคัญของผลงาน คือการนำมรดกทางวัฒนธรรมไทยมาตีความใหม่ผ่านภาษาภาพยนตร์ ให้สามารถอยู่ร่วมกับความทันสมัยได้โดยไม่สูญเสียอัตลักษณ์ พร้อมผสานการสื่อสารทางการตลาดเข้าเป็นส่วนหนึ่งของเรื่องราวอย่างเป็นธรรมชาติ',
         tags:['Direction','HappyWan Prime','Seed Audio 1.5','FuzionAI'],
         file:'Modern-Ayutthaya',duration:'0:50'
+      },
+      {
+        title:'PARODY: ฉันเอง คิมสุวรรณ',
+        sub:'โฆษณาโรงแรมแมวในแบบล้อเลียน',
+        client:'LOEI CAT HOTEL · Kodang Loei Smart Petshop · Parody Ad · 2026',
+        tags:['Direction','FuzionAI'],
+        file:'Parody',duration:'0:44'
       }
     ];
     const esc=text=>String(text).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-    const filmTier=matchMedia('(max-width:720px)').matches?'720':'1080';
+    const filmMobile=matchMedia('(max-width:720px)').matches;
+    const filmTier=film=>filmMobile?(film.tiers?.mobile||'720'):(film.tiers?.desktop||'1080');
     const filmStream=document.getElementById('film-stream');
-    filmStream.innerHTML=films.map(film=>`<article class="project film"><div class="media"><img class="poster" src="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" alt="" loading="lazy" decoding="async" width="1280" height="720"><video playsinline preload="none" poster="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" data-file="${esc(film.file)}" aria-label="${esc(film.title)}" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"></video><button class="film-play" type="button" aria-label="Play ${esc(film.title)} with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button><span class="film-time">${esc(film.duration)} · Sound</span><div class="film-bar" aria-hidden="true"><i></i></div></div><div class="project-meta"><div><h3>${esc(film.title)}</h3><p class="film-sub">${esc(film.sub)}</p><p>${esc(film.client)}</p><div class="film-tags">${film.tags.map((tag,i)=>`<span${i===0?' class="lead"':''}>${esc(tag)}</span>`).join('')}</div></div></div></article>`).join('');
+    filmStream.innerHTML=films.map(film=>`<article class="project film"><div class="media"><img class="poster" src="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" alt="" loading="lazy" decoding="async" width="1280" height="720"><video playsinline preload="none" poster="${CDN}thumbs/${encodeURIComponent(film.file+'.jpg')}" data-file="${esc(film.file)}" data-tier="${esc(filmTier(film))}" aria-label="${esc(film.title)}" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"></video><button class="film-play" type="button" aria-label="Play ${esc(film.title)} with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button><span class="film-time">${esc(film.duration)} · Sound</span><div class="film-bar" aria-hidden="true"><i></i></div></div><div class="project-meta"><div><h3>${esc(film.title)}</h3><p class="film-sub">${esc(film.sub)}</p><p>${esc(film.client)}</p><div class="film-tags">${film.tags.map((tag,i)=>`<span${i===0?' class="lead"':''}>${esc(tag)}</span>`).join('')}</div></div></div></article>`).join('');
     const filmVideos=[...filmStream.querySelectorAll('video')];
     const pauseFilms=except=>filmVideos.forEach(video=>{if(video!==except)video.pause()});
-    const filmSrc=video=>{if(!video.hasAttribute('src')){video.src=CDN+'media/'+encodeURIComponent(video.dataset.file+'-'+filmTier+'.mp4')}};
+    const filmSrc=video=>{if(!video.hasAttribute('src')){video.src=CDN+'media/'+encodeURIComponent(video.dataset.file+'-'+video.dataset.tier+'.mp4')}};
     filmStream.querySelectorAll('.film-play').forEach(button=>button.addEventListener('click',()=>{
       const video=button.closest('.media').querySelector('video');
       filmSrc(video);
